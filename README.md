@@ -23,35 +23,44 @@ The LEDs switch off when idle to save battery.
 
 ## Build locally (Fedora)
 
-One-time setup (a few GB of downloads):
+Everything goes in `.zmk-ws/` inside this repo (git-ignored); nothing is written to your home folder.
+
+One-time setup, from the repo root (a few GB of downloads):
 
 ```bash
 sudo dnf install cmake ninja-build dtc gcc git protobuf-compiler uv
 
-REPO=$PWD   # run from this repo
-mkdir -p ~/zmk-ws && cp -r config ~/zmk-ws/ && cd ~/zmk-ws
-
+mkdir -p .zmk-ws && cp -r config .zmk-ws/ && cd .zmk-ws
+export UV_CACHE_DIR=$PWD/.uv-cache
 uv venv && source .venv/bin/activate
 uv pip install west protobuf grpcio-tools
-
-west init -l config
-west update
-west zephyr-export
+west init -l config && west update
 uv pip install -r zephyr/scripts/requirements-base.txt
-west sdk install -t arm-zephyr-eabi
+
+SDK=$(cat zephyr/SDK_VERSION)
+URL=https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v$SDK
+curl -L $URL/zephyr-sdk-${SDK}_linux-x86_64_minimal.tar.xz | tar xJ
+curl -L $URL/toolchain_linux-x86_64_arm-zephyr-eabi.tar.xz | tar xJ -C zephyr-sdk-$SDK
+cd ..
 ```
 
-Build (from `~/zmk-ws`, environment active; drop `-p` for faster rebuilds):
+Each session, from the repo root:
 
 ```bash
-west build -p -s zmk/app -d build/left -b cornix_left//zmk -S studio-rpc-usb-uart -- -DSHIELD=cornix_indicator -DZMK_CONFIG="$REPO/config" -DZMK_EXTRA_MODULES="$REPO"
-west build -p -s zmk/app -d build/right -b cornix_right//zmk -- -DSHIELD=cornix_indicator -DZMK_CONFIG="$REPO/config" -DZMK_EXTRA_MODULES="$REPO"
-west build -p -s zmk/app -d build/reset -b cornix_right//zmk -- -DSHIELD=settings_reset -DZMK_CONFIG="$REPO/config" -DZMK_EXTRA_MODULES="$REPO"
+cd .zmk-ws && source .venv/bin/activate
+export Zephyr_ROOT=$PWD/zephyr ZEPHYR_SDK_INSTALL_DIR=$PWD/zephyr-sdk-$(cat zephyr/SDK_VERSION)
 ```
 
-The firmware is in `~/zmk-ws/build/{left,right,reset}/zephyr/zmk.uf2`. Next time, start with
-`cd ~/zmk-ws && source .venv/bin/activate` and set `REPO` to this repo's path.
-If you change `config/west.yml`, copy it to `~/zmk-ws/config/` and run `west update` there.
+Build (from `.zmk-ws`; drop `-p` for faster rebuilds):
+
+```bash
+west build -p -s zmk/app -d build/left -b cornix_left//zmk -S studio-rpc-usb-uart -- -DSHIELD=cornix_indicator -DZMK_CONFIG=$PWD/../config -DZMK_EXTRA_MODULES=$PWD/..
+west build -p -s zmk/app -d build/right -b cornix_right//zmk -- -DSHIELD=cornix_indicator -DZMK_CONFIG=$PWD/../config -DZMK_EXTRA_MODULES=$PWD/..
+west build -p -s zmk/app -d build/reset -b cornix_right//zmk -- -DSHIELD=settings_reset -DZMK_CONFIG=$PWD/../config -DZMK_EXTRA_MODULES=$PWD/..
+```
+
+The firmware is in `.zmk-ws/build/{left,right,reset}/zephyr/zmk.uf2`.
+If you change `config/west.yml`, copy it to `.zmk-ws/config/` and run `west update` there.
 GitHub also builds on every push (**Actions → Artifacts**).
 
 ## Flash
