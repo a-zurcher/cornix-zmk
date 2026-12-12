@@ -27,6 +27,19 @@
 #define RAISE  2
 #define GREEN  3
 
+// Knob scrolling: ZMK scroll speeds are per second (the default SCRL_UP is only 10/s), and a
+// knob click holds the scroll for 24 ms, i.e. one 16 ms movement tick. Scroll steps per click =
+// KNOB_SCRL * 16 / 1000, rounded down: 63-124 = 1 step, 125-187 = 2, 188-249 = 3.
+#define KNOB_SCRL 100
+#define KNOB_UP    MOVE_Y(KNOB_SCRL)
+#define KNOB_DOWN  MOVE_Y(-KNOB_SCRL)
+#define KNOB_LEFT  MOVE_X(-KNOB_SCRL)
+#define KNOB_RIGHT MOVE_X(KNOB_SCRL)
+// Fast scroll (Orange + left knob): 340 = 5 steps per click
+#define KNOB_FAST  340
+#define FAST_UP    MOVE_Y(KNOB_FAST)
+#define FAST_DOWN  MOVE_Y(-KNOB_FAST)
+
 / {
     behaviors {
         // Knob: a key press for each direction, e.g. <&rot_kp PG_DN PG_UP>
@@ -35,18 +48,12 @@
             #sensor-binding-cells = <2>;
             bindings = <&kp>, <&kp>;
         };
-        // Knob: mouse scroll, e.g. <&rot_scroll SCRL_UP SCRL_DOWN>
+        // Knob: mouse scroll, e.g. <&rot_scroll KNOB_UP KNOB_DOWN> (see KNOB_SCRL above)
         rot_scroll: rot_scroll {
             compatible = "zmk,behavior-sensor-rotate-var";
             #sensor-binding-cells = <2>;
             bindings = <&msc>, <&msc>;
-            tap-ms = <20>;
-        };
-        // Knob: next / previous Bluetooth profile
-        rot_bt: rot_bt {
-            compatible = "zmk,behavior-sensor-rotate";
-            #sensor-binding-cells = <0>;
-            bindings = <&bt BT_NXT>, <&bt BT_PRV>;
+            tap-ms = <24>;
         };
     };
 
@@ -56,7 +63,7 @@
         // QWERTZ (as the German layout prints it)
         // ,-----------------------------------------.                  ,-----------------------------------------.
         // | Tab  |   Q  |   W  |   E  |   R  |   T  |                  |   Z  |   U  |   I  |   O  |   P  | Bksp |
-        // | Esc  |   A  |   S  |   D  |   F  |   G  |                  |   H  |   J  |   K  |   L  |   #  | Enter|
+        // | Caps |   A  |   S  |   D  |   F  |   G  |                  |   H  |   J  |   K  |   L  |   #  | Enter|
         // | Shift|   Y  |   X  |   C  |   V  |   B  | Mute |    | Play |   N  |   M  |   ,  |   .  |  Up  |   -  |
         // | Ctrl | GUI  | LAlt |Orange| Raise| Space|                  | Space| AltGr| Green| Left | Down | Right|
         // `-----------------------------------------'                  `-----------------------------------------'
@@ -64,12 +71,12 @@
             display-name = "QWERTZ";
             bindings = <
 &kp TAB    &kp Q     &kp W     &kp E      &kp R      &kp T                             &kp Y      &kp U      &kp I      &kp O      &kp P      &kp BSPC
-&kp ESC    &kp A     &kp S     &kp D      &kp F      &kp G                             &kp H      &kp J      &kp K      &kp L      &kp NUHS   &kp RET
+&kp CAPS   &kp A     &kp S     &kp D      &kp F      &kp G                             &kp H      &kp J      &kp K      &kp L      &kp NUHS   &kp RET
 &kp LSHFT  &kp Z     &kp X     &kp C      &kp V      &kp B       &kp C_MUTE  &kp C_PP  &kp N      &kp M      &kp COMMA  &kp DOT    &kp UP     &kp FSLH
 &kp LCTRL  &kp LGUI  &kp LALT  &mo ORANGE &mo RAISE  &kp SPACE                         &kp SPACE  &kp RALT   &mo GREEN  &kp LEFT   &kp DOWN   &kp RIGHT
             >;
-            // left: scroll (clockwise = up), right: volume
-            sensor-bindings = <&rot_scroll SCRL_UP SCRL_DOWN &rot_kp C_VOL_UP C_VOL_DN>;
+            // left: scroll, right: volume (if a knob turns the wrong way, swap its two values)
+            sensor-bindings = <&rot_scroll KNOB_DOWN KNOB_UP &rot_kp C_VOL_UP C_VOL_DN>;
         };
 
         // Orange (hold the orange thumb key) - the orange legends on the keycaps, plus German extras
@@ -88,8 +95,8 @@
 &trans     &kp NUBS  &kp LS(NUBS)  &kp RA(EQUAL)  &kp GRAVE     &trans    &trans  &trans   &trans     &trans        &kp LBKT  &kp RBKT  &kp PG_UP  &kp EQUAL
 &kp PSCRN  &trans    &trans        &trans         &trans        &kp C_PP                   &kp C_PP   &trans        &trans    &kp HOME  &kp PG_DN  &kp END
             >;
-            // left: Page Down / Up, right: next / previous track
-            sensor-bindings = <&rot_kp PG_DN PG_UP &rot_kp C_NEXT C_PREV>;
+            // left: fast scroll (5 steps per click), right: scrub video (arrow keys right / left)
+            sensor-bindings = <&rot_scroll FAST_DOWN FAST_UP &rot_kp RIGHT LEFT>;
         };
 
         // Raise (hold the middle left thumb key)
@@ -108,8 +115,8 @@
 &trans         &kp RA(NUBS)  &trans  &kp LS(NUBS)  &trans   &trans    &trans  &trans   &trans    &trans  &trans    &trans      &kp C_VOL_UP  &trans
 &kp PSCRN      &trans        &trans  &trans        &trans   &kp C_PP                   &kp C_PP  &trans  &trans    &kp C_PREV  &kp C_VOL_DN  &kp C_NEXT
             >;
-            // left: next / previous tab, right: screen brightness
-            sensor-bindings = <&rot_kp LC(TAB) LC(LS(TAB)) &rot_kp C_BRI_UP C_BRI_DN>;
+            // left: horizontal scroll, right: screen brightness
+            sensor-bindings = <&rot_scroll KNOB_RIGHT KNOB_LEFT &rot_kp C_BRI_UP C_BRI_DN>;
         };
 
         // Green (hold the green thumb key, outermost on the right) - Bluetooth like the factory layout
@@ -131,8 +138,7 @@
 &bt BT_SEL 1  &trans       &trans  &trans  &trans      &out OUT_TOG  &trans  &trans   &trans  &trans  &mkp LCLK   &mkp RCLK   &mmv MOVE_UP  &trans
 &bt BT_SEL 2  &trans       &trans  &trans  &trans      &trans                         &trans  &trans  &trans      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT
             >;
-            // left: next / previous Bluetooth profile, right: horizontal scroll
-            sensor-bindings = <&rot_bt &rot_scroll SCRL_RIGHT SCRL_LEFT>;
+            // no sensor-bindings: the knobs work like on the base layer
         };
     };
 };
