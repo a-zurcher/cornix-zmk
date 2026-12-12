@@ -23,18 +23,35 @@ The LEDs switch off when idle to save battery.
 
 ## Build locally (Fedora)
 
-```bash
-sudo dnf install cmake ninja-build dtc gcc python3-pip protobuf-compiler
-pip install --user west
-west init -l config && west update && west zephyr-export
-pip install --user -r zephyr/scripts/requirements-base.txt
-west sdk install -t arm-zephyr-eabi
+One-time setup (a few GB of downloads):
 
-west build -p -s zmk/app -d build/left -b cornix_left//zmk -S studio-rpc-usb-uart -- -DSHIELD=cornix_indicator -DZMK_CONFIG=$PWD/config
-west build -p -s zmk/app -d build/right -b cornix_right//zmk -- -DSHIELD=cornix_indicator -DZMK_CONFIG=$PWD/config
+```bash
+sudo dnf install cmake ninja-build dtc gcc git protobuf-compiler uv
+
+REPO=$PWD   # run from this repo
+mkdir -p ~/zmk-ws && cp -r config ~/zmk-ws/ && cd ~/zmk-ws
+
+uv venv && source .venv/bin/activate
+uv pip install west protobuf grpcio-tools
+
+west init -l config
+west update
+west zephyr-export
+uv pip install -r zephyr/scripts/requirements-base.txt
+west sdk install -t arm-zephyr-eabi
 ```
 
-The firmware is `build/left/zephyr/zmk.uf2` and `build/right/zephyr/zmk.uf2`.
+Build (from `~/zmk-ws`, environment active; drop `-p` for faster rebuilds):
+
+```bash
+west build -p -s zmk/app -d build/left -b cornix_left//zmk -S studio-rpc-usb-uart -- -DSHIELD=cornix_indicator -DZMK_CONFIG="$REPO/config" -DZMK_EXTRA_MODULES="$REPO"
+west build -p -s zmk/app -d build/right -b cornix_right//zmk -- -DSHIELD=cornix_indicator -DZMK_CONFIG="$REPO/config" -DZMK_EXTRA_MODULES="$REPO"
+west build -p -s zmk/app -d build/reset -b cornix_right//zmk -- -DSHIELD=settings_reset -DZMK_CONFIG="$REPO/config" -DZMK_EXTRA_MODULES="$REPO"
+```
+
+The firmware is in `~/zmk-ws/build/{left,right,reset}/zephyr/zmk.uf2`. Next time, start with
+`cd ~/zmk-ws && source .venv/bin/activate` and set `REPO` to this repo's path.
+If you change `config/west.yml`, copy it to `~/zmk-ws/config/` and run `west update` there.
 GitHub also builds on every push (**Actions → Artifacts**).
 
 ## Flash
