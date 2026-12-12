@@ -1,0 +1,17 @@
+# Firmware built by GitHub Actions. cornix_indicator turns on the status LEDs.
+---
+include:
+  # Left half: the one your computer/phone connects to. The snippet lets ZMK Studio connect over USB.
+  - board: cornix_left//zmk
+    shield: cornix_indicator
+    snippet: studio-rpc-usb-uart
+    artifact-name: cornix_left
+
+  - board: cornix_right//zmk
+    shield: cornix_indicator
+    artifact-name: cornix_right
+
+  # Flash to both halves first when switching from RMK/stock, or if the halves won't pair
+  - board: cornix_right//zmk
+    shield: settings_reset
+    artifact-name: cornix_reset

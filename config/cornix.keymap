@@ -1,0 +1,138 @@
+/*
+ * Cornix (Jezail Funder) - ZMK keymap
+ * Ported from a-zurcher's Preonic layout, via the earlier RMK config.
+ *
+ * The keycodes are US keycodes. The computer uses a German (QWERTZ) layout,
+ * so &kp Y prints "Z", &kp SEMI prints "Ö", and so on. The diagrams below show
+ * what the German layout prints (README images are generated from them).
+ *
+ * Key positions (4 rows; 30/31 are the knob clicks):
+ *   0   1   2   3   4   5                  6   7   8   9  10  11
+ *  12  13  14  15  16  17                 18  19  20  21  22  23
+ *  24  25  26  27  28  29  [30]    [31]   32  33  34  35  36  37
+ *  38  39  40 |41  42  43|           |44  45  46| 47  48  49
+ *
+ * Thumbs: left = Orange, Raise, Space   right = Space, AltGr, Green
+ * Knobs: sensor-bindings = <left knob> <right knob>, each <clockwise counter-clockwise>.
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
+
+#define BASE   0
+#define ORANGE 1
+#define RAISE  2
+#define GREEN  3
+
+/ {
+    behaviors {
+        // Knob: a key press for each direction, e.g. <&rot_kp PG_DN PG_UP>
+        rot_kp: rot_kp {
+            compatible = "zmk,behavior-sensor-rotate-var";
+            #sensor-binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+        };
+        // Knob: mouse scroll, e.g. <&rot_scroll SCRL_UP SCRL_DOWN>
+        rot_scroll: rot_scroll {
+            compatible = "zmk,behavior-sensor-rotate-var";
+            #sensor-binding-cells = <2>;
+            bindings = <&msc>, <&msc>;
+            tap-ms = <20>;
+        };
+        // Knob: next / previous Bluetooth profile
+        rot_bt: rot_bt {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&bt BT_NXT>, <&bt BT_PRV>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        // QWERTZ (as the German layout prints it)
+        // ,-----------------------------------------.                  ,-----------------------------------------.
+        // | Tab  |   Q  |   W  |   E  |   R  |   T  |                  |   Z  |   U  |   I  |   O  |   P  | Bksp |
+        // | Esc  |   A  |   S  |   D  |   F  |   G  |                  |   H  |   J  |   K  |   L  |   #  | Enter|
+        // | Shift|   Y  |   X  |   C  |   V  |   B  | Mute |    | Play |   N  |   M  |   ,  |   .  |  Up  |   -  |
+        // | Ctrl | GUI  | LAlt |Orange| Raise| Space|                  | Space| AltGr| Green| Left | Down | Right|
+        // `-----------------------------------------'                  `-----------------------------------------'
+        base_layer {
+            display-name = "QWERTZ";
+            bindings = <
+&kp TAB    &kp Q     &kp W     &kp E      &kp R      &kp T                             &kp Y      &kp U      &kp I      &kp O      &kp P      &kp BSPC
+&kp ESC    &kp A     &kp S     &kp D      &kp F      &kp G                             &kp H      &kp J      &kp K      &kp L      &kp NUHS   &kp RET
+&kp LSHFT  &kp Z     &kp X     &kp C      &kp V      &kp B       &kp C_MUTE  &kp C_PP  &kp N      &kp M      &kp COMMA  &kp DOT    &kp UP     &kp FSLH
+&kp LCTRL  &kp LGUI  &kp LALT  &mo ORANGE &mo RAISE  &kp SPACE                         &kp SPACE  &kp RALT   &mo GREEN  &kp LEFT   &kp DOWN   &kp RIGHT
+            >;
+            // left: scroll (clockwise = up), right: volume
+            sensor-bindings = <&rot_scroll SCRL_UP SCRL_DOWN &rot_kp C_VOL_UP C_VOL_DN>;
+        };
+
+        // Orange (hold the orange thumb key) - the orange legends on the keycaps, plus German extras
+        // ,-----------------------------------------.                  ,-----------------------------------------.
+        // | Esc  |   1  |   2  |   3  |   4  |   5  |                  |   6  |   7  |   8  |   9  |   0  | Del  |
+        // | Caps |      |      |      |   ;  |   -  |                  |   =  |   '  |   Ö  |   Ä  |   #  |   ß  |
+        // |      |   <  |   >  |   ¸  |   ^  |      |      |    |      |      |      |   Ü  |   +  | PgUp |   ´  |
+        // | Print|      |      |      |      | Play |                  | Play |      |      | Home | PgDn | End  |
+        // `-----------------------------------------'                  `-----------------------------------------'
+        // (German layout: ; = Shift+,  - = the - key  = = Shift+0  ' = Shift+#)
+        orange_layer {
+            display-name = "Orange";
+            bindings = <
+&kp ESC    &kp N1    &kp N2        &kp N3         &kp N4        &kp N5                     &kp N6     &kp N7        &kp N8    &kp N9    &kp N0     &kp DEL
+&kp CAPS   &trans    &trans        &trans         &kp LS(COMMA) &kp FSLH                   &kp LS(N0) &kp LS(NUHS)  &kp SEMI  &kp SQT   &kp NUHS   &kp MINUS
+&trans     &kp NUBS  &kp LS(NUBS)  &kp RA(EQUAL)  &kp GRAVE     &trans    &trans  &trans   &trans     &trans        &kp LBKT  &kp RBKT  &kp PG_UP  &kp EQUAL
+&kp PSCRN  &trans    &trans        &trans         &trans        &kp C_PP                   &kp C_PP   &trans        &trans    &kp HOME  &kp PG_DN  &kp END
+            >;
+            // left: Page Down / Up, right: next / previous track
+            sensor-bindings = <&rot_kp PG_DN PG_UP &rot_kp C_NEXT C_PREV>;
+        };
+
+        // Raise (hold the middle left thumb key)
+        // ,-----------------------------------------.                  ,-----------------------------------------.
+        // |   °  |  F1  |  F2  |  F3  |  F4  |  F5  |                  |  F6  |      |      |   Ü  |   *  |   ?  |
+        // |   `  |  F7  |  F8  |  F9  |  F10 |  F11 |                  |  F12 |      |   Ö  |   Ä  |   '  |Termin|
+        // |      |   |  |      |   >  |      |      |      |    |      |      |      |      |      | Vol+ |      |
+        // | Print|      |      |      |      | Play |                  | Play |      |      | Prev | Vol- | Next |
+        // `-----------------------------------------'                  `-----------------------------------------'
+        // Termin = GUI+F12
+        raise_layer {
+            display-name = "Raise";
+            bindings = <
+&kp LS(GRAVE)  &kp F1        &kp F2  &kp F3        &kp F4   &kp F5                     &kp F6    &trans  &trans    &kp LBKT    &kp LS(RBKT)  &kp LS(MINUS)
+&kp LS(EQUAL)  &kp F7        &kp F8  &kp F9        &kp F10  &kp F11                    &kp F12   &trans  &kp SEMI  &kp SQT     &kp LS(NUHS)  &kp LG(F12)
+&trans         &kp RA(NUBS)  &trans  &kp LS(NUBS)  &trans   &trans    &trans  &trans   &trans    &trans  &trans    &trans      &kp C_VOL_UP  &trans
+&kp PSCRN      &trans        &trans  &trans        &trans   &kp C_PP                   &kp C_PP  &trans  &trans    &kp C_PREV  &kp C_VOL_DN  &kp C_NEXT
+            >;
+            // left: next / previous tab, right: screen brightness
+            sensor-bindings = <&rot_kp LC(TAB) LC(LS(TAB)) &rot_kp C_BRI_UP C_BRI_DN>;
+        };
+
+        // Green (hold the green thumb key, outermost on the right) - Bluetooth like the factory layout
+        // (green key + Caps / Shift / Ctrl = Bluetooth profile 1 / 2 / 3)
+        // ,-----------------------------------------.                  ,-----------------------------------------.
+        // |BTClr |BootL |      |      |      |      |                  |      |      |      |      |BootR |      |
+        // | BT1  |      |      |      |BTPrev|BTNext|                  |      |      |      |      |      |      |
+        // | BT2  |      |      |      |      |USB/BT|      |    |      |      |      |m.btn1|m.btn2| m.up |      |
+        // | BT3  |      |      |      |      |      |                  |      |      |      |m.left|m.down|m.rght|
+        // `-----------------------------------------'                  `-----------------------------------------'
+        // BTClr  = forget the pairing of the current Bluetooth profile
+        // BootL / BootR = put the left / right half into its UF2 bootloader (each works on its own half)
+        // USB/BT = switch output between USB and Bluetooth
+        green_layer {
+            display-name = "Green";
+            bindings = <
+&bt BT_CLR    &bootloader  &trans  &trans  &trans      &trans                         &trans  &trans  &trans      &trans      &bootloader   &trans
+&bt BT_SEL 0  &trans       &trans  &trans  &bt BT_PRV  &bt BT_NXT                     &trans  &trans  &trans      &trans      &trans        &trans
+&bt BT_SEL 1  &trans       &trans  &trans  &trans      &out OUT_TOG  &trans  &trans   &trans  &trans  &mkp LCLK   &mkp RCLK   &mmv MOVE_UP  &trans
+&bt BT_SEL 2  &trans       &trans  &trans  &trans      &trans                         &trans  &trans  &trans      &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT
+            >;
+            // left: next / previous Bluetooth profile, right: horizontal scroll
+            sensor-bindings = <&rot_bt &rot_scroll SCRL_RIGHT SCRL_LEFT>;
+        };
+    };
+};

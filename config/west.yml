@@ -1,0 +1,21 @@
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: hitsmaxft
+      url-base: https://github.com/hitsmaxft
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: main
+      import: app/west.yml
+    # Cornix board definition (needs ZMK main / Zephyr 4.1)
+    - name: zmk-keyboard-cornix
+      remote: hitsmaxft
+      revision: v3.0.1
+    # Status LEDs (used by the cornix_indicator shield). No releases, so pinned to a commit on main.
+    - name: zmk-rgbled-widget
+      remote: hitsmaxft
+      revision: a2b29334b8598d7351c1f4429c5c083b2c0a3bc5 # main
+  self:
+    path: config

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 406" width="852" height="406" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#26282b"/>
+<text x="20" y="32" fill="#f2f2f2" font-size="16" font-weight="600">Base</text>
+<g>
+<rect x="20.0" y="82.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="45.5" y="107.5" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Tab</text>
+</g>
+<g>
+<rect x="76.0" y="82.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="101.5" y="107.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">Q</text>
+</g>
+<g>
+<rect x="132.0" y="68.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="157.5" y="93.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">W</text>
+</g>
+<g>
+<rect x="188.0" y="54.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="213.5" y="79.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">E</text>
+</g>
+<g>
+<rect x="244.0" y="68.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="269.5" y="93.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">R</text>
+</g>
+<g>
+<rect x="300.0" y="82.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="325.5" y="107.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">T</text>
+</g>
+<g>
+<rect x="496.0" y="82.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="521.5" y="107.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">Z</text>
+</g>
+<g>
+<rect x="552.0" y="70.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="577.5" y="96.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">U</text>
+</g>
+<g>
+<rect x="608.0" y="54.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="633.5" y="79.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">I</text>
+</g>
+<g>
+<rect x="664.0" y="72.5" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="689.5" y="98.0" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">O</text>
+</g>
+<g>
+<rect x="720.0" y="82.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="745.5" y="107.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">P</text>
+</g>
+<g>
+<rect x="776.0" y="82.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="801.5" y="99.7" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Back</text>
+<text x="801.5" y="115.3" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">space</text>
+</g>
+<g>
+<rect x="20.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="45.5" y="163.5" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Esc</text>
+</g>
+<g>
+<rect x="76.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="101.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">A</text>
+</g>
+<g>
+<rect x="132.0" y="124.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="157.5" y="149.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">S</text>
+</g>
+<g>
+<rect x="188.0" y="110.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="213.5" y="135.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">D</text>
+</g>
+<g>
+<rect x="244.0" y="124.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="269.5" y="149.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">F</text>
+</g>
+<g>
+<rect x="300.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="325.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">G</text>
+</g>
+<g>
+<rect x="496.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="521.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">H</text>
+</g>
+<g>
+<rect x="552.0" y="126.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="577.5" y="152.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">J</text>
+</g>
+<g>
+<rect x="608.0" y="110.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="633.5" y="135.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">K</text>
+</g>
+<g>
+<rect x="664.0" y="128.5" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="689.5" y="154.0" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">L</text>
+</g>
+<g>
+<rect x="720.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="745.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">#</text>
+</g>
+<g>
+<rect x="776.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="801.5" y="163.5" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Enter</text>
+</g>
+<g>
+<rect x="20.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="45.5" y="222.3" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Shift</text>
+</g>
+<g>
+<rect x="76.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="101.5" y="222.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">Y</text>
+</g>
+<g>
+<rect x="132.0" y="180.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="157.5" y="205.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">X</text>
+</g>
+<g>
+<rect x="188.0" y="166.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="213.5" y="191.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">C</text>
+</g>
+<g>
+<rect x="244.0" y="180.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="269.5" y="205.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">V</text>
+</g>
+<g>
+<rect x="300.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="325.5" y="222.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">B</text>
+</g>
+<g>
+<rect x="496.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="521.5" y="222.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">N</text>
+</g>
+<g>
+<rect x="552.0" y="182.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="577.5" y="208.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">M</text>
+</g>
+<g>
+<rect x="608.0" y="166.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="633.5" y="191.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">,</text>
+</g>
+<g>
+<rect x="664.0" y="184.5" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="689.5" y="210.0" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">.</text>
+</g>
+<g>
+<rect x="720.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="745.5" y="222.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">↑</text>
+</g>
+<g>
+<rect x="776.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="801.5" y="222.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">-</text>
+</g>
+<g>
+<rect x="20.0" y="252.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="45.5" y="278.3" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Ctrl</text>
+</g>
+<g>
+<rect x="76.0" y="252.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="101.5" y="278.3" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">GUI</text>
+</g>
+<g>
+<rect x="132.0" y="238.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="157.5" y="264.3" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">LAlt</text>
+</g>
+<g>
+<rect x="216.0" y="257.3" width="51" height="51" rx="7" fill="#e8833a" stroke="#e8833a" stroke-width="1.2"/>
+<text x="241.5" y="282.8" fill="#1b1b1b" font-size="13" text-anchor="middle" dominant-baseline="central">Orange</text>
+</g>
+<g transform="rotate(11.93 300.0 320.0)">
+<rect x="272.0" y="261.2" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="297.5" y="286.7" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Raise</text>
+</g>
+<g transform="rotate(23 300.0 320.0)">
+<rect x="328.0" y="258.4" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="353.5" y="283.9" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Space</text>
+</g>
+<g transform="rotate(-23 552.0 320.0)">
+<rect x="468.0" y="258.4" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="493.5" y="283.9" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Space</text>
+</g>
+<g transform="rotate(-11.93 552.0 320.0)">
+<rect x="524.0" y="261.2" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="549.5" y="286.7" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">AltGr</text>
+</g>
+<g>
+<rect x="580.0" y="257.3" width="51" height="51" rx="7" fill="#3fa66a" stroke="#3fa66a" stroke-width="1.2"/>
+<text x="605.5" y="282.8" fill="#1b1b1b" font-size="13" text-anchor="middle" dominant-baseline="central">Green</text>
+</g>
+<g>
+<rect x="664.0" y="243.3" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="689.5" y="268.8" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">←</text>
+</g>
+<g>
+<rect x="720.0" y="252.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="745.5" y="278.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">↓</text>
+</g>
+<g>
+<rect x="776.0" y="252.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
+<text x="801.5" y="278.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">→</text>
+</g>
+<circle cx="381.5" cy="191.5" r="25.5" fill="#1c1d20" stroke="#4a4e55" stroke-width="2"/><circle cx="381.5" cy="176.5" r="2.5" fill="#7d828a"/><text x="381.5" y="194.5" fill="#f2f2f2" font-size="10" text-anchor="middle" dominant-baseline="central">Mute</text>
+<circle cx="465.5" cy="191.5" r="25.5" fill="#1c1d20" stroke="#4a4e55" stroke-width="2"/><circle cx="465.5" cy="176.5" r="2.5" fill="#7d828a"/><text x="465.5" y="194.5" fill="#f2f2f2" font-size="10" text-anchor="middle" dominant-baseline="central">Play/Pause</text>
+<text x="188.0" y="385.6" fill="#f2f2f2" font-size="13" text-anchor="middle">Turn left knob: scroll (clockwise = up)</text>
+<text x="664.0" y="385.6" fill="#f2f2f2" font-size="13" text-anchor="middle">Turn right knob: volume</text>
+</svg>
