@@ -1,0 +1,4 @@
+# Makes this repo a small ZMK module, only so that its Kconfig file is loaded.
+name: cornix-zmk-config
+build:
+  kconfig: Kconfig

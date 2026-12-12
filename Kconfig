@@ -1,0 +1,8 @@
+# The Cornix board module doesn't declare ZMK compatibility, and ZMK's build
+# workflow now fails boards that don't. The Cornix boards are set up for ZMK
+# (the //zmk variant), so declare it here.
+config CORNIX_ZMK_BOARD_COMPAT
+	bool
+	default y
+	depends on BOARD_CORNIX_LEFT || BOARD_CORNIX_RIGHT
+	select ZMK_BOARD_COMPAT

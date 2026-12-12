@@ -1,7 +1,1 @@
 build/
-.west/
-zmk/
-zephyr/
-modules/
-zmk-keyboard-cornix/
-zmk-rgbled-widget/
