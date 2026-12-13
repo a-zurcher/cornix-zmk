@@ -93,7 +93,7 @@
 </g>
 <g>
 <rect x="720.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="745.5" y="163.5" fill="#f2f2f2" font-size="28" font-weight="bold" text-anchor="middle" dominant-baseline="central">'</text>
+<text x="745.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">\</text>
 </g>
 <g>
 <rect x="776.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>

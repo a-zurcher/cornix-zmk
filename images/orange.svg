@@ -80,16 +80,13 @@
 <text x="577.5" y="152.3" fill="#f2f2f2" font-size="28" font-weight="bold" text-anchor="middle" dominant-baseline="central">'</text>
 </g>
 <g>
-<rect x="608.0" y="110.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="633.5" y="135.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">[</text>
+<rect x="608.0" y="110.0" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
-<rect x="664.0" y="128.5" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="689.5" y="154.0" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">]</text>
+<rect x="664.0" y="128.5" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
-<rect x="720.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="745.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">\</text>
+<rect x="720.0" y="138.0" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
 <rect x="776.0" y="138.0" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
