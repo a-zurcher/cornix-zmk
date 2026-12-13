@@ -2,9 +2,9 @@
  * Cornix (Jezail Funder) - ZMK keymap
  * Ported from a-zurcher's Preonic layout, via the earlier RMK config.
  *
- * The keycodes are US keycodes. The computer uses a German (QWERTZ) layout,
- * so &kp Y prints "Z", &kp SEMI prints "Ö", and so on. The diagrams below show
- * what the German layout prints (README images are generated from them).
+ * The computer uses a US-based layout (EurKEY, or US with AltGr dead keys), so the
+ * keys print what the keycaps show; accents come from AltGr on the right thumb.
+ * README images are generated from the diagrams below.
  *
  * Key positions (4 rows; 30/31 are the knob clicks):
  *   0   1   2   3   4   5                  6   7   8   9  10  11
@@ -60,18 +60,18 @@
     keymap {
         compatible = "zmk,keymap";
 
-        // QWERTZ (as the German layout prints it)
+        // QWERTY
         // ,-----------------------------------------.                  ,-----------------------------------------.
-        // | Tab  |   Q  |   W  |   E  |   R  |   T  |                  |   Z  |   U  |   I  |   O  |   P  | Bksp |
-        // | Caps |   A  |   S  |   D  |   F  |   G  |                  |   H  |   J  |   K  |   L  |   #  | Enter|
-        // | Shift|   Y  |   X  |   C  |   V  |   B  | Mute |    | Play |   N  |   M  |   ,  |   .  |  Up  |   -  |
+        // | Tab  |   Q  |   W  |   E  |   R  |   T  |                  |   Y  |   U  |   I  |   O  |   P  | Bksp |
+        // | Caps |   A  |   S  |   D  |   F  |   G  |                  |   H  |   J  |   K  |   L  |   '  | Enter|
+        // | Shift|   Z  |   X  |   C  |   V  |   B  | Mute |    | Play |   N  |   M  |   ,  |   .  |  Up  |   /  |
         // | Ctrl | GUI  | LAlt |Orange| Raise| Space|                  | Space| AltGr| Green| Left | Down | Right|
         // `-----------------------------------------'                  `-----------------------------------------'
         base_layer {
-            display-name = "QWERTZ";
+            display-name = "QWERTY";
             bindings = <
 &kp TAB    &kp Q     &kp W     &kp E      &kp R      &kp T                             &kp Y      &kp U      &kp I      &kp O      &kp P      &kp BSPC
-&kp CAPS   &kp A     &kp S     &kp D      &kp F      &kp G                             &kp H      &kp J      &kp K      &kp L      &kp NUHS   &kp RET
+&kp CAPS   &kp A     &kp S     &kp D      &kp F      &kp G                             &kp H      &kp J      &kp K      &kp L      &kp SQT    &kp RET
 &kp LSHFT  &kp Z     &kp X     &kp C      &kp V      &kp B       &kp C_MUTE  &kp C_PP  &kp N      &kp M      &kp COMMA  &kp DOT    &kp UP     &kp FSLH
 &kp LCTRL  &kp LGUI  &kp LALT  &mo ORANGE &mo RAISE  &kp SPACE                         &kp SPACE  &kp RALT   &mo GREEN  &kp LEFT   &kp DOWN   &kp RIGHT
             >;
@@ -79,20 +79,20 @@
             sensor-bindings = <&rot_scroll KNOB_DOWN KNOB_UP &rot_kp C_VOL_UP C_VOL_DN>;
         };
 
-        // Orange (hold the orange thumb key) - the orange legends on the keycaps, plus German extras
+        // Orange (hold the orange thumb key) - the orange legends on the keycaps, plus the other symbols
         // ,-----------------------------------------.                  ,-----------------------------------------.
         // | Esc  |   1  |   2  |   3  |   4  |   5  |                  |   6  |   7  |   8  |   9  |   0  | Del  |
-        // | Caps |      |      |      |   ;  |   -  |                  |   =  |   '  |   Ö  |   Ä  |   #  |   ß  |
-        // |      |   <  |   >  |   ¸  |   ^  |      |      |    |      |      |      |   Ü  |   +  | PgUp |   ´  |
+        // | Caps |      |      |      |   ;  |   -  |                  |   =  |   '  |   [  |   ]  |   \  |      |
+        // |      |      |      |      |      |      |      |    |      |      |      |      |      | PgUp |   `  |
         // | Print|      |      |      |      | Play |                  | Play |      |      | Home | PgDn | End  |
         // `-----------------------------------------'                  `-----------------------------------------'
-        // (German layout: ; = Shift+,  - = the - key  = = Shift+0  ' = Shift+#)
+        // With Shift these give : _ + " { } | ~
         orange_layer {
             display-name = "Orange";
             bindings = <
 &kp ESC    &kp N1    &kp N2        &kp N3         &kp N4        &kp N5                     &kp N6     &kp N7        &kp N8    &kp N9    &kp N0     &kp DEL
-&kp CAPS   &trans    &trans        &trans         &kp LS(COMMA) &kp FSLH                   &kp LS(N0) &kp LS(NUHS)  &kp SEMI  &kp SQT   &kp NUHS   &kp MINUS
-&trans     &kp NUBS  &kp LS(NUBS)  &kp RA(EQUAL)  &kp GRAVE     &trans    &trans  &trans   &trans     &trans        &kp LBKT  &kp RBKT  &kp PG_UP  &kp EQUAL
+&kp CAPS   &trans    &trans        &trans         &kp SEMI      &kp MINUS                  &kp EQUAL  &kp SQT       &kp LBKT  &kp RBKT  &kp BSLH   &trans
+&trans     &trans    &trans        &trans         &trans        &trans    &trans  &trans   &trans     &trans        &trans    &trans    &kp PG_UP  &kp GRAVE
 &kp PSCRN  &trans    &trans        &trans         &trans        &kp C_PP                   &kp C_PP   &trans        &trans    &kp HOME  &kp PG_DN  &kp END
             >;
             // left: fast scroll (5 steps per click), right: scrub video (arrow keys right / left)
@@ -101,18 +101,18 @@
 
         // Raise (hold the middle left thumb key)
         // ,-----------------------------------------.                  ,-----------------------------------------.
-        // |   °  |  F1  |  F2  |  F3  |  F4  |  F5  |                  |  F6  |      |      |   Ü  |   *  |   ?  |
-        // |   `  |  F7  |  F8  |  F9  |  F10 |  F11 |                  |  F12 |      |   Ö  |   Ä  |   '  |Termin|
-        // |      |   |  |      |   >  |      |      |      |    |      |      |      |      |      | Vol+ |      |
+        // |   ~  |  F1  |  F2  |  F3  |  F4  |  F5  |                  |  F6  |      |      |   {  |   }  |   |  |
+        // |   `  |  F7  |  F8  |  F9  |  F10 |  F11 |                  |  F12 |      |      |      |   "  |Termin|
+        // |      |   <  |      |   >  |      |      |      |    |      |      |      |      |      | Vol+ |   ?  |
         // | Print|      |      |      |      | Play |                  | Play |      |      | Prev | Vol- | Next |
         // `-----------------------------------------'                  `-----------------------------------------'
         // Termin = GUI+F12
         raise_layer {
             display-name = "Raise";
             bindings = <
-&kp LS(GRAVE)  &kp F1        &kp F2  &kp F3        &kp F4   &kp F5                     &kp F6    &trans  &trans    &kp LBKT    &kp LS(RBKT)  &kp LS(MINUS)
-&kp LS(EQUAL)  &kp F7        &kp F8  &kp F9        &kp F10  &kp F11                    &kp F12   &trans  &kp SEMI  &kp SQT     &kp LS(NUHS)  &kp LG(F12)
-&trans         &kp RA(NUBS)  &trans  &kp LS(NUBS)  &trans   &trans    &trans  &trans   &trans    &trans  &trans    &trans      &kp C_VOL_UP  &trans
+&kp TILDE      &kp F1        &kp F2  &kp F3        &kp F4   &kp F5                     &kp F6    &trans  &trans    &kp LBRC    &kp RBRC      &kp PIPE
+&kp GRAVE      &kp F7        &kp F8  &kp F9        &kp F10  &kp F11                    &kp F12   &trans  &trans    &trans      &kp DQT       &kp LG(F12)
+&trans         &kp LT        &trans  &kp GT        &trans   &trans    &trans  &trans   &trans    &trans  &trans    &trans      &kp C_VOL_UP  &kp QMARK
 &kp PSCRN      &trans        &trans  &trans        &trans   &kp C_PP                   &kp C_PP  &trans  &trans    &kp C_PREV  &kp C_VOL_DN  &kp C_NEXT
             >;
             // left: horizontal scroll, right: screen brightness

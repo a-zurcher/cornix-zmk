@@ -1,15 +1,17 @@
 # Cornix ZMK
 
 [ZMK](https://zmk.dev) firmware for the Jezail Funder Cornix, with the status LEDs on.
-Keymap and knobs: `config/cornix.keymap`. The computer uses the German (QWERTZ) layout.
+Keymap and knobs: `config/cornix.keymap`.
+
+Set the computer to a US-based layout so the keys print what the keycaps show. For accents
+(é è ç ä ö ü ß …) on AltGr, use **EurKEY** (Fedora: built in; Android: the *More Physical Keyboard
+Layouts* app) or **English (intl., with AltGr dead keys)**.
 
 ## Layers
 
 ![Base layer](images/base.svg)
 
 ![Orange layer](images/orange.svg)
-
-On a German layout, `; = '` are sent as Shift+`,` / Shift+`0` / Shift+`#`, so they print what's on the keycaps.
 
 ![Raise layer](images/raise.svg)
 

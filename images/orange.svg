@@ -65,11 +65,11 @@
 </g>
 <g>
 <rect x="244.0" y="124.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="269.5" y="149.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">;</text>
+<text x="269.5" y="149.5" fill="#f2f2f2" font-size="28" font-weight="bold" text-anchor="middle" dominant-baseline="central">;</text>
 </g>
 <g>
 <rect x="300.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="325.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">-</text>
+<text x="325.5" y="163.5" fill="#f2f2f2" font-size="28" font-weight="bold" text-anchor="middle" dominant-baseline="central">-</text>
 </g>
 <g>
 <rect x="496.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
@@ -77,42 +77,37 @@
 </g>
 <g>
 <rect x="552.0" y="126.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="577.5" y="152.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">&#x27;</text>
+<text x="577.5" y="152.3" fill="#f2f2f2" font-size="28" font-weight="bold" text-anchor="middle" dominant-baseline="central">'</text>
 </g>
 <g>
 <rect x="608.0" y="110.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="633.5" y="135.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">Ö</text>
+<text x="633.5" y="135.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">[</text>
 </g>
 <g>
 <rect x="664.0" y="128.5" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="689.5" y="154.0" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">Ä</text>
+<text x="689.5" y="154.0" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">]</text>
 </g>
 <g>
 <rect x="720.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="745.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">#</text>
+<text x="745.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">\</text>
 </g>
 <g>
-<rect x="776.0" y="138.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="801.5" y="163.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">ß</text>
+<rect x="776.0" y="138.0" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
 <rect x="20.0" y="196.8" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
-<rect x="76.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="101.5" y="222.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">&lt;</text>
+<rect x="76.0" y="196.8" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
-<rect x="132.0" y="180.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="157.5" y="205.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">&gt;</text>
+<rect x="132.0" y="180.0" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
-<rect x="188.0" y="166.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="213.5" y="191.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">¸</text>
+<rect x="188.0" y="166.0" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
-<rect x="244.0" y="180.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="269.5" y="205.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">^</text>
+<rect x="244.0" y="180.0" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
 <rect x="300.0" y="196.8" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
@@ -124,12 +119,10 @@
 <rect x="552.0" y="182.8" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
-<rect x="608.0" y="166.0" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="633.5" y="191.5" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">Ü</text>
+<rect x="608.0" y="166.0" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
-<rect x="664.0" y="184.5" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="689.5" y="210.0" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">+</text>
+<rect x="664.0" y="184.5" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
 <rect x="720.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
@@ -138,7 +131,7 @@
 </g>
 <g>
 <rect x="776.0" y="196.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="801.5" y="222.3" fill="#f2f2f2" font-size="19" text-anchor="middle" dominant-baseline="central">´</text>
+<text x="801.5" y="222.3" fill="#f2f2f2" font-size="28" font-weight="bold" text-anchor="middle" dominant-baseline="central">`</text>
 </g>
 <g>
 <rect x="20.0" y="252.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
