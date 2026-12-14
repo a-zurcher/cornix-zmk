@@ -131,9 +131,7 @@
 <text x="801.5" y="222.3" fill="#f2f2f2" font-size="28" font-weight="bold" text-anchor="middle" dominant-baseline="central">`</text>
 </g>
 <g>
-<rect x="20.0" y="252.8" width="51" height="51" rx="7" fill="#3a3d42" stroke="#4a4e55" stroke-width="1.2"/>
-<text x="45.5" y="270.5" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Print</text>
-<text x="45.5" y="286.1" fill="#f2f2f2" font-size="13" text-anchor="middle" dominant-baseline="central">Screen</text>
+<rect x="20.0" y="252.8" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
 </g>
 <g>
 <rect x="76.0" y="252.8" width="51" height="51" rx="7" fill="#2e3034" stroke="#383b40" stroke-width="1.2"/>
